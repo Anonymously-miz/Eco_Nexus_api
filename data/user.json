@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "1796143836434",
+    "name": "Mariama Kamara",
+    "email": "mariama@gmail.com",
+    "passwordHash": "$2b$10$LFaeUaTXf8KSG/uxGJnFDuj7oi/1Xh8wjqx04MYtL43HYK181lNT2",
+    "phone": "+23276123456",
+    "role": "resident",
+    "address": "12 Kissy Road",
+    "area": "Kissy",
+    "availability": null,
+    "isActive": true,
+    "createdAt": "2026-12-01T16:50:36.436Z",
+    "updatedAt": "2026-12-01T16:50:36.442Z"
+  },
+  {
+    "id": "1796143967547",
+    "name": "Mariama Kamara",
+    "email": "dunyaa@gmail.com",
+    "passwordHash": "$2b$10$/hNsD2fYS/jBj0KOu2/sueSFTo0aXEin7gl/voBtaQxGNKwURJq9q",
+    "phone": "+23276123456",
+    "role": "resident",
+    "address": "12 Kissy Road",
+    "area": "Kissy",
+    "availability": null,
+    "isActive": true,
+    "createdAt": "2026-12-01T16:52:47.547Z",
+    "updatedAt": "2026-12-01T16:52:47.547Z"
+  },
+  {
+    "id": "1796144147537",
+    "name": "John Bangura",
+    "email": "john@gmail.com",
+    "passwordHash": "$2b$10$IaeX2S3fkrLE8vwJr06hg.vTt0N/6.k4dLUaqPitHqZmI.yAj21ee",
+    "phone": "+23277123456",
+    "role": "collector",
+    "address": "5 Wellington Street",
+    "area": "Kissy",
+    "availability": true,
+    "isActive": true,
+    "createdAt": "2026-12-01T16:55:47.537Z",
+    "updatedAt": "2026-12-01T16:55:47.545Z"
+  }
+]
