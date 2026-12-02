@@ -61,3 +61,38 @@ export function validateLogin(data) {
 
   return { valid: true };
 }
+
+export function validateCollection(data){
+    if (isEmpty(data.wasteCategory)){
+        return {valid: false, message: "Waste Category is required"};
+    }
+
+    if (typeof data.wasteCategory !== "string"){
+        return ({valid: false, message: "waste category must be a string"});
+    }
+
+    const allowedCategories = ['household', 'plastic', 'organic', 'hazardous', 'other'];
+    if (!allowedCategories.includes(data.wasteCategory)) {
+    return { valid: false, message: 'Waste category must be household, plastic, organic, hazardous, or other' };
+    }
+
+    if (typeof data.wasteCategory !== "string"){
+        return ({valid: false, message: "waste category must be a string"});
+    }
+
+    if (isEmpty(data.estimatedQuantity)) return {valid: false, message: "Quantity is required"};
+
+    if (typeof data.estimatedQuantity !== 'number' || data.estimatedQuantity <= 0 ) return {valid: false, message: "must be a number and number must be greater than zero"};
+
+    if (isEmpty(data.preferredCollectionDate)) return {valid: false, message: "Preferred Collection Date is required"};
+
+    if (typeof data.preferredCollectionDate !== "string") return {valid: false, message: "Collection Date must be a string"};
+
+    if (data.additionalInstructions !== undefined || data.additionalInstructions !== null){
+        if (typeof data.additionalInstructions !== 'string') return {valid: false, message: "Additional Instruction must be string"};
+    }
+
+    return {valid: true}
+
+}
+   
