@@ -1,7 +1,7 @@
 import Router from "express";
 import { authMiddleware, requireRole } from "../utils/auth.js";
 import { validateCollection } from "../utils/validators.js";
-import { createCollection, updateCollectionStatus, findAllCollections, findCollectionById } from "../services/collectionServices.js";
+import { createCollection, updateCollectionStatus, findAllCollections, findCollectionById, assignedCollector } from "../services/collectionServices.js";
 
 const router = Router();
 
@@ -62,6 +62,45 @@ router.get("/:id", authMiddleware, async(req, res) => {
 
 router.patch("/:id/assign", authMiddleware, requireRole("administrator"), async(req, res) => {
     try{
-        
-    }
+        const { collectorId, scheduledDate } = req.body;
+        if (!collectorId) return res.status(400).json({success: false, message: "Collector's ID is required"});
+
+        const updatedCollection = await assignedCollector(req.params.id, collectorId, scheduledDate);
+        if (!updatedCollection) return res.status(404).json({success: false, message: "Collection Not Found"});
+
+        res.status(200).json({success: true, message: "Collector assigned", collection: updatedCollection})
+
+    } catch(err) {
+    console.error('ASSIGN ERROR:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+
 })
+
+router.patch ('/:id/status', authMiddleware, async (req, res) => {
+  try {
+    const { status, failureReason, scheduledDate } = req.body;
+    if (!status) {
+      return res.status(400).json({ success: false, message: 'status is required' });
+    }
+
+    const extraData = {};
+    if (failureReason) extraData.failureReason = failureReason;
+    if (scheduledDate) extraData.scheduledDate = scheduledDate;
+
+    const updatedStatus = await updateCollectionStatus(req.params.id, status, extraData);
+    if (!updatedStatus) {
+      return res.status(404).json({ success: false, message: 'Collection not found' });
+    }
+    res.status(200).json({ success: true, message: `Status updated to ${status}`, collection: updatedStatus });
+  } catch (err) {
+    console.error('UPDATE STATUS ERROR:', err);
+    // Status transition error from service - send 400, not 500
+    if (err.message.startsWith('Cannot change status')) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+export default router;

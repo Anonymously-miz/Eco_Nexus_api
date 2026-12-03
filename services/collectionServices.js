@@ -57,7 +57,6 @@ export async function findAllCollections(filters = {}){
     const collections = await readCollections();
     let result = collections;
 
-      let result = collections;
 
     if (filters.status) {
         result = result.filter(c => c.status === filters.status);
@@ -89,11 +88,11 @@ const allowedTransitions = {
 
 export async function updateCollectionStatus(id, newStatus, extraData = {}){
     const collections = await readCollections();
-    const Index = collections.findIndex(c => c.id === id);
+    const index = collections.findIndex(c => c.id === id);
     if (index === -1) return null;
     
-    collection = collections[index];
-    currentStatus = collection.status;
+    const collection = collections[index];
+    const currentStatus = collection.status;
 
     const allowed = allowedTransitions[currentStatus];
     if (!allowed.includes(newStatus)) throw new Error(`cannot change status from ${currentStatus} to ${newStatus}`);
@@ -118,12 +117,12 @@ export async function updateCollectionStatus(id, newStatus, extraData = {}){
     return collection
 }
 
-export async function assignedCollectorId(id, collectorId, scheduledDate){
+export async function assignedCollector(id, collectorId, scheduledDate){
     const collections = await readCollections();
     const index = collections.findIndex(c => c.id === id);
     if (index === -1) return null;
 
-    collection = collections[index];
+    const collection = collections[index];
     collection.assignedCollectorId = collectorId;
     collection.scheduledDate = scheduledDate || collection.preferredCollectionDate;
     collection.updatedAt = new Date().toISOString();

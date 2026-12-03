@@ -40,5 +40,33 @@
     "isActive": true,
     "createdAt": "2026-12-01T16:55:47.537Z",
     "updatedAt": "2026-12-01T16:55:47.545Z"
+  },
+  {
+    "id": "1796247096431",
+    "name": "Mariama Kamara",
+    "email": "maria@gmail.com",
+    "passwordHash": "$2b$10$Uf6P/knmsORZNVCvGq2eJOUZyE9Y3BMgrDyeCSkbbPlqX7DqtlLyG",
+    "phone": "+23276123456",
+    "role": "resident",
+    "address": "12 Kissy Road",
+    "area": "Kissy",
+    "availability": null,
+    "isActive": true,
+    "createdAt": "2026-12-02T21:31:36.435Z",
+    "updatedAt": "2026-12-02T21:31:36.435Z"
+  },
+  {
+    "id": "1796247295340",
+    "name": "Mariama Kamara",
+    "email": "mariama2@gmail.com",
+    "passwordHash": "$2b$10$qrSMyzQh4akIJc.fI46vL.6Fa7xbd.PHY0X4N2ltiRDxz0gHGIff6",
+    "phone": "+23276123456",
+    "role": "collector",
+    "address": "12 Kissy Road",
+    "area": "Kissy",
+    "availability": true,
+    "isActive": true,
+    "createdAt": "2026-12-02T21:34:55.340Z",
+    "updatedAt": "2026-12-02T21:34:55.344Z"
   }
 ]
