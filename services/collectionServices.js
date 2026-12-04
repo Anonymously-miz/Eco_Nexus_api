@@ -1,9 +1,8 @@
 import fs from "fs/promises";
 import path from "path";
-import bcrypt from "bcryptjs";
 import { fileURLToPath } from "url";
-import { validateUser } from "../utils/validators.js";
-import { readFile } from "fs";
+import { validateSchedule } from "../utils/validators.js";
+import { readFile, writeFile } from "fs"; 
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

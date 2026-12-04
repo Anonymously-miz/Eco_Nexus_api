@@ -68,5 +68,33 @@
     "isActive": true,
     "createdAt": "2026-12-02T21:34:55.340Z",
     "updatedAt": "2026-12-02T21:34:55.344Z"
+  },
+  {
+    "id": "1796322878741",
+    "name": "Aminata Admin",
+    "email": "aminata@econexus.com",
+    "passwordHash": "$2b$10$XZUY7/LUSNwo4b1bSEiMBeL09J3Bsw4E3.iN6UPm0WY9A/Wo5ck8q",
+    "phone": "0770000001",
+    "role": "administrator",
+    "address": "Freetown",
+    "area": "eco nexus",
+    "availability": null,
+    "isActive": true,
+    "createdAt": "2026-12-03T18:34:38.747Z",
+    "updatedAt": "2026-12-03T18:34:38.747Z"
+  },
+  {
+    "id": "1796382686377",
+    "name": "Aminata Admin",
+    "email": "amina@econexus.com",
+    "passwordHash": "$2b$10$X3lPBcqeXvd8ZacTGvg36ehA02hCtONKSTb03RonsKsPw8YTp.9mW",
+    "phone": "0770000001",
+    "role": "administrator",
+    "address": "Freetown",
+    "area": "eco nexus",
+    "availability": null,
+    "isActive": true,
+    "createdAt": "2026-12-04T11:11:26.379Z",
+    "updatedAt": "2026-12-04T11:11:26.381Z"
   }
 ]

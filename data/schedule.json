@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "1796386062021",
+    "assignedCollectorId": "1796247295340",
+    "area": "Kissy",
+    "dayOfWeek": "Monday",
+    "startTime": "08:00",
+    "endTime": "12:00",
+    "isActive": true,
+    "createdAt": "2026-12-04T12:07:42.021Z",
+    "updatedAt": "2026-12-04T12:07:42.022Z"
+  }
+]

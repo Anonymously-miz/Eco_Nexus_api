@@ -3,6 +3,10 @@ function isEmpty(value){
 };
 
 export function validateUser(data) {
+    if (!data || typeof data !== 'object') {
+    return { valid: false, message: 'Invalid user data' };
+    }
+
     if (isEmpty(data.name)){
         return {valid: false, message: "name is required"};
     }
@@ -63,6 +67,9 @@ export function validateLogin(data) {
 }
 
 export function validateCollection(data){
+    if (!data || typeof data !== 'object') {
+    return { valid: false, message: 'Invalid collection data' };
+    }    
     if (isEmpty(data.wasteCategory)){
         return {valid: false, message: "Waste Category is required"};
     }
@@ -82,7 +89,7 @@ export function validateCollection(data){
 
     if (isEmpty(data.estimatedQuantity)) return {valid: false, message: "Quantity is required"};
 
-    if (typeof data.estimatedQuantity !== 'number' || data.estimatedQuantity <= 0 ) return {valid: false, message: "must be a number and number must be greater than zero"};
+    if (typeof data.estimatedQuantity !== 'number' || data.estimatedQuantity <= 0 ) return {valid: false, message: "Estimated Quantity must be a number and number must be greater than zero"};
 
     if (isEmpty(data.preferredCollectionDate)) return {valid: false, message: "Preferred Collection Date is required"};
 
@@ -93,6 +100,54 @@ export function validateCollection(data){
     }
 
     return {valid: true}
-
 }
-   
+
+export function validateSchedule(data){
+    if (!data || typeof data !== 'object') return {valid: false, message: "Invalid Schedule Date"};
+
+    if (isEmpty(data.assignedCollectorId)) return {valid: false, message: "Collector ID is required"};
+
+    if(typeof data.assignedCollectorId !== 'string') return {valid: false, message: "Collector ID must be a string"};
+
+    if (isEmpty(data.area)) return {valid: false, message: "Area/Location is required"};
+
+    if(typeof data.area !== 'string') return {valid: false, message: "Area/Location must be a string"};
+
+    if (isEmpty(data.dayOfWeek)) return {valid: false, message: "A Collection day is required"};
+
+    const validDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    if (!validDays.includes(data.dayOfWeek)) return {valid: false, message: "Day of week must be Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday"};
+
+    if(typeof data.dayOfWeek !== 'string') return {valid: false, message: "Collection day must be a string"};
+
+    if (isEmpty(data.startTime)) return {valid: false, message: "Collection start time is required"};
+
+    if(typeof data.startTime !== 'string') return {valid: false, message: "Collection start time must be a string"};
+
+    if (isEmpty(data.endTime)) return {valid: false, message: "Collection end time is required"};
+
+    if(typeof data.endTime !== 'string') return {valid: false, message: "Collection end time must be a string"};
+
+    if (data.endTime <= data.startTime) {
+    return { valid: false, message: 'Collection end time must be after start time' };
+  }
+  return {valid: true}
+}
+
+// export function validateComplaint(data){
+//     if (!data || typeof data !== 'object') return {valid: false, message: "invalid complaint data"};
+
+//     if (isEmpty(data.id) && isEmpty(data.assignedCollectorId)) return {valid: false, message: "Schedule ID or Collector ID is required"};
+
+//     if (typeof data.id !== 'string') return {valid: false, message: "Schedule ID must be string"};
+
+//     if (typeof data.assignedCollectorId !== 'string') return {valid: false, message: "Collector ID must be string"};
+
+//     if (isEmpty(data.type)) return {valid: false, message: "Type is required"};
+
+//     const allowedType = ['missed_collection', 'late_collection', 'rude_behavior', 'other'];
+
+//     if (!data.type.includes(allowedType)) return {valid: false, message: "Type must be missed_collection, late_collection, rude_behavior or other"};
+
+//     if (typeof data.type !== 'string') return {valid: false, message: "Type must be string"};
+// }
