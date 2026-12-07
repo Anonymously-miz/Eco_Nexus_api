@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const SECRET = "0931d73f8beaac67cee1635b8b68d748cdf3a4ed550665cbdce2b91dbb4ead10";
+const SECRET = process.env.JWT_SECRET;
 
 export function createToken(user){
     return jwt.sign(
@@ -50,3 +50,6 @@ export function requireRole(...allowedRoles) {
     next();
   };
 }
+
+
+
