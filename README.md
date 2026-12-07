@@ -99,3 +99,50 @@ ECO NEXUS solves this by providing one central system where a request can be cre
 - `nodemon` — Development auto-restart (dev dependency)
 
 ## Project Structure
+eco-nexus-api/
+├── app.js
+├── package.json
+├── .env
+├── .env.example
+├── .gitignore
+├── README.md
+├── data/
+│ ├── users.json
+│ ├── collections.json
+│ ├── schedules.json
+│ ├── complaints.json
+│ └── notifications.json
+├── routes/
+│ ├── authRoutes.js
+│ ├── collectionRoutes.js
+│ ├── scheduleRoutes.js
+│ ├── complaintRoutes.js
+│ ├── notificationRoutes.js
+│ └── dashboardRoutes.js
+├── services/
+│ ├── userService.js
+│ ├── collectionService.js
+│ ├── scheduleService.js
+│ ├── complaintService.js
+│ ├── notificationService.js
+│ └── dashboardService.js
+└── utils/
+├── auth.js
+└── validators.js
+
+
+## Setup
+
+1. Clone:
+```bash
+git clone https://github.com/Anonymously-miz/Eco_Nexus_api.git
+cd eco-nexus-api
+
+npm install
+cp .env.example .env
+# Then open .env and set your own JWT_SECRET
+
+## RUN
+npm run dev
+# or
+node app.js
