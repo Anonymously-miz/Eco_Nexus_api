@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { validateSchedule } from "../utils/validators.js";
 import { readFile, writeFile } from "fs"; 
+import { createNotification } from './notificationsService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -113,6 +114,18 @@ export async function updateCollectionStatus(id, newStatus, extraData = {}){
 
     collections[index] = collection;
     await saveCollection(collections);
+
+  // Auto-notify resident
+  const updatedCollection = collections[index];
+
+  await createNotification({
+    userId: updatedCollection.residentId,
+    title: 'Collection Update',
+    message: `Your collection is now ${updatedCollection.status}`,
+    type: 'collection',
+    relatedId: updatedCollection.id
+  });
+
     return collection
 }
 

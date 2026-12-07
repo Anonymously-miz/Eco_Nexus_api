@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 import { findUserById } from "./userServices.js"
+import { createNotification } from './notificationsService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -62,6 +63,17 @@ export async function createSchedule(data){
 
     schedule.push(newSchedule);
     await saveSchedule(schedule);
+
+      
+    await createNotification({
+      userId: newSchedule.collectorId,
+      title: 'New Schedule Assigned',
+      message: `You have a new schedule: ${newSchedule.dayOfWeek} ${newSchedule.startTime}-${newSchedule.endTime} in ${newSchedule.area}`,
+      type: 'schedule',
+      relatedId: newSchedule.id
+      }
+    );
+
     return newSchedule;
 }
 
