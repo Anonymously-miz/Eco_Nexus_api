@@ -45,20 +45,31 @@ router.patch('/read-all', authMiddleware, async (req, res) => {
   }
 });
 
-router.get('/:id', authMiddleware, async (req, res) => {
+router.get('/', authMiddleware, async (req, res) => {
   try {
-    const notification = await findNotificationById(req.params.id);
-    if (!notification) {
-      return res.status(404).json({ success: false, message: 'Notification not found' });
-    }
+    const filters = {};
+    filters.userId = req.user.id;
 
-    if (notification.userId !== req.user.id) {
-      return res.status(403).json({ success: false, message: 'You can only view your own notifications' });
-    }
+    if (req.query.type) filters.type = req.query.type;
+    if (req.query.isRead === 'true') filters.isRead = true;
+    if (req.query.isRead === 'false') filters.isRead = false;
 
-    return res.status(200).json({ success: true, notification });
+    // Day 9: Pass search + pagination to service — NEW
+    if (req.query.search) filters.search = req.query.search;
+    if (req.query.page) filters.page = req.query.page;
+    if (req.query.limit) filters.limit = req.query.limit;
+
+    const result = await findAllNotifications(filters);
+    return res.status(200).json({
+      success: true,
+      count: result.data.length,
+      total: result.total,
+      currentPage: result.currentPage,
+      totalPages: result.totalPages,
+      notifications: result.data
+    });
   } catch (err) {
-    return res.status(500).json({ success: false, message: 'Failed to fetch notification' });
+    return res.status(500).json({ success: false, message: 'Failed to fetch notifications' });
   }
 });
 

@@ -61,7 +61,32 @@ export async function findAllNotifications(filters = {}) {
   if (filters.isRead !== undefined) {
     result = result.filter(n => n.isRead === filters.isRead);
   }
-  return result;
+
+  //  Search 
+  if (filters.search) {
+    const searchLower = filters.search.toLowerCase();
+    filtered = filtered.filter(n =>
+      (n.title && n.title.toLowerCase().includes(searchLower)) ||
+      (n.message && n.message.toLowerCase().includes(searchLower)) ||
+      (n.type && n.type.toLowerCase().includes(searchLower))
+    );
+  }
+
+  // Pagination 
+  const page = parseInt(filters.page) || 1;
+  const limit = Math.min(parseInt(filters.limit) || 10, 50);
+  const startIndex = (page - 1) * limit;
+  const endIndex = startIndex + limit;
+  const paginated = filtered.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(filtered.length / limit);
+
+  return {
+    data: paginated,
+    total: filtered.length,
+    currentPage: page,
+    totalPages: totalPages
+  };
+
 }
 
 export async function findNotificationById(id) {

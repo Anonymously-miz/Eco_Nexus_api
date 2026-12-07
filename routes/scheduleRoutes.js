@@ -36,8 +36,21 @@ router.get('/', authMiddleware, async (req, res) => {
       filters.collectorId = req.user.id;
     }
 
+    // Pass search + pagination to service
+    if (req.query.search) filters.search = req.query.search;
+    if (req.query.page) filters.page = req.query.page;
+    if (req.query.limit) filters.limit = req.query.limit;
+
+
     const schedules = await findAllSchedules(filters);
-    return res.status(200).json({ success: true, count: schedules.length, schedules });
+    return res.status(200).json({
+      success: true,
+      count: schedules.data.length,
+      total: schedules.total,
+      currentPage: schedules.currentPage,
+      totalPages: schedules.totalPages,
+      schedules: schedules.data
+    });
   } catch (err) {
     return res.status(500).json({ success: false, message: 'Failed to fetch schedules' });
   }

@@ -115,7 +115,32 @@ export async function findAllComplaints(filters = {}) {
   if (filters.dayOfWeek) {
     result = result.filter(c => c.dayOfWeek === filters.dayOfWeek);
   }
-  return result;
+
+  //  Search 
+  if (filters.search) {
+    const searchLower = filters.search.toLowerCase();
+    filtered = filtered.filter(c =>
+      (c.area && c.area.toLowerCase().includes(searchLower)) ||
+      (c.residentName && c.residentName.toLowerCase().includes(searchLower)) ||
+      (c.type && c.type.toLowerCase().includes(searchLower)) ||
+      (c.description && c.description.toLowerCase().includes(searchLower))
+    );
+  }
+
+  //  Pagination 
+  const page = parseInt(filters.page) || 1;
+  const limit = Math.min(parseInt(filters.limit) || 10, 50);
+  const startIndex = (page - 1) * limit;
+  const endIndex = startIndex + limit;
+  const paginated = filtered.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(filtered.length / limit);
+
+  return {
+    data: paginated,
+    total: filtered.length,
+    currentPage: page,
+    totalPages: totalPages
+  };
 }
 
 export async function findComplaintById(id) {

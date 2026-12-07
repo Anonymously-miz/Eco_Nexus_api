@@ -38,9 +38,22 @@ router.get('/', authMiddleware, async (req, res) => {
     if (req.user.role === 'collector') {
       filters.assignedCollectorId = req.user.id;
     }
+    //search routes
+    if (req.query.search) filters.search = req.query.search;
+    if (req.query.page) filters.page = req.query.page;
+    if (req.query.limit) filters.limit = req.query.limit;
+
 
     const complaints = await findAllComplaints(filters);
-    return res.status(200).json({ success: true, count: complaints.length, complaints });
+    return res.status(200).json({
+      success: true,
+      count: complaints.data.length,
+      total: complaints.total,
+      currentPage: complaints.currentPage,
+      totalPages: complaints.totalPages,
+      complaints: complaints.data
+    });
+
   } catch (err) {
     return res.status(500).json({ success: false, message: 'Failed to fetch complaints' });
   }
