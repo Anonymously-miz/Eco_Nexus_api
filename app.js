@@ -4,6 +4,8 @@ import userRoutes from './routes/userRoutes.js';
 import collectionRoutes from './routes/collectionRoutes.js';
 import schedulesRoutes from './routes/scheduleRoutes.js';
 import complaintRoutes from './routes/complaintRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
+
 
 
 const app = express();
@@ -19,6 +21,8 @@ app.use('/users', userRoutes);
 app.use("/collections", collectionRoutes);
 app.use("/schedules", schedulesRoutes);
 app.use("/complaints", complaintRoutes);
+app.use('/notifications', notificationRoutes);
+
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: 'Route not found' });
