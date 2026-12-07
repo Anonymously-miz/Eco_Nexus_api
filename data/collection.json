@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "1796247139296",
+    "residentId": "1796247096431",
+    "assignedCollectorId": null,
+    "wasteCategory": "household",
+    "estimatedQuantity": 5,
+    "preferredCollectionDate": "2026-11-28",
+    "scheduledDate": null,
+    "additionalInstructions": "Blue gate, please call on arrival",
+    "status": "pending",
+    "failureReason": null,
+    "completedAt": null,
+    "createdAt": "2026-12-02T21:32:19.299Z",
+    "updatedAt": "2026-12-02T21:32:19.363Z"
+  },
+  {
+    "id": "1796247374083",
+    "residentId": "1796247096431",
+    "assignedCollectorId": null,
+    "wasteCategory": "household",
+    "estimatedQuantity": 5,
+    "preferredCollectionDate": "2026-11-28",
+    "scheduledDate": null,
+    "additionalInstructions": "Blue gate, please call on arrival",
+    "status": "pending",
+    "failureReason": null,
+    "completedAt": null,
+    "createdAt": "2026-12-02T21:36:14.083Z",
+    "updatedAt": "2026-12-02T21:36:14.089Z"
+  },
+  {
+    "id": "1796247666132",
+    "residentId": "1796247096431",
+    "assignedCollectorId": null,
+    "wasteCategory": "plastic",
+    "estimatedQuantity": 5,
+    "preferredCollectionDate": "2026-11-28",
+    "scheduledDate": null,
+    "additionalInstructions": "",
+    "status": "pending",
+    "failureReason": null,
+    "completedAt": null,
+    "createdAt": "2026-12-02T21:41:06.132Z",
+    "updatedAt": "2026-12-02T21:41:06.132Z"
+  }
+]

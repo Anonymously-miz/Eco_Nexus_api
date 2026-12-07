@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const SECRET = "0931d73f8beaac67cee1635b8b68d748cdf3a4ed550665cbdce2b91dbb4ead10";
+const SECRET = process.env.JWT_SECRET;
 
 export function createToken(user){
     return jwt.sign(
@@ -36,6 +36,20 @@ export function authMiddleware(req, res, next){
     next();
 }
 
+// Middleware factory: Check if logged-in user has required role
+export function requireRole(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: 'Not authenticated' });
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ success: false, message: `Access denied. Required role: ${allowedRoles.join(' or ')}` });
+    }
+
+    next();
+  };
+}
 
 
-const SECRET = process.env.JWT_SECRET;
+
