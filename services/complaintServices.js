@@ -1,8 +1,9 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { findUserById } from './userService.js';
-import { getScheduleById } from './scheduleService.js';
+import { findUserById, findUsersByRole } from './userServices.js';
+import { getScheduleById } from './scheduleServices.js';
+import { createNotification } from './notificationsService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -76,6 +77,19 @@ export async function createComplaint(data, residentId) {
 
   complaints.push(newComplaint);
   await saveComplaints(complaints);
+
+  //Auto-notify all admins
+  const admins = await getUsersByRole('administrator');
+  for (const admin of admins) {
+    await createNotification({
+      userId: admin.id,
+      title: 'New Complaint Received',
+      message: `${newComplaint.residentName} filed a ${newComplaint.type} complaint in ${newComplaint.area}`,
+      type: 'complaint',
+      relatedId: newComplaint.id
+    });
+  }
+
   return newComplaint;
 }
 
@@ -129,5 +143,29 @@ export async function updateComplaintStatus(id, newStatus) {
   complaints[index].status = newStatus;
   complaints[index].updatedAt = new Date().toISOString();
   await saveComplaints(complaints);
+
+  // Auto-notify resident
+  const updatedComplaint = complaints[index];
+
+  let title = 'Complaint Update';
+  let message = `Your complaint is now ${updatedComplaint.status}`;
+
+  if (updatedComplaint.status === 'resolved') {
+    title = 'Complaint Resolved';
+    message = `Your complaint has been resolved`;
+  }
+
+  if (updatedComplaint.status === 'in_progress') {
+    message = `Your complaint is now in progress`;
+  }
+
+  await createNotification({
+    userId: updatedComplaint.residentId,
+    title: title,
+    message: message,
+    type: 'complaint',
+    relatedId: updatedComplaint.id
+  });
+
   return complaints[index];
 }

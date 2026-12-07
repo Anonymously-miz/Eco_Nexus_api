@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const Data_File = path.join(__dirname, '..', 'data', 'user.json');
 
-async function readUsers(){
+export async function readUsers(){
     try{
         const data = await fs.readFile(Data_File, 'utf-8');
         if (!data.trim()) return []
@@ -20,7 +20,7 @@ async function readUsers(){
     }
 };
 
-async function saveUsers(users){
+export async function saveUsers(users){
    await fs.writeFile(Data_File, JSON.stringify(users, null, 2));
 };
 
@@ -62,6 +62,12 @@ export async function findUserById(id) {
   return users.find(u => u.id === id);
 }
 
+
+export async function findUsersByRole(role) {
+  const users = await readUsers(); // or getAllUsers
+  return users.filter(u => u.role === role);
+}
+
 export async function findAllUsers(role) {
   const users = await readUsers();
   if (role) {
@@ -70,4 +76,7 @@ export async function findAllUsers(role) {
   return users;
 };
 
-export { readUsers, saveUsers };
+export async function getUsersByRole(role) {
+  const users = await readUsers();
+  return users.filter(u => u.role === role);
+}

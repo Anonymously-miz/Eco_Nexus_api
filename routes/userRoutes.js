@@ -1,5 +1,5 @@
 import Router from 'express';
-import { getAllUsers, findUserById } from '../services/userServices.js';
+import { findAllUsers, findUserById } from '../services/userServices.js';
 import { authMiddleware } from '../utils/auth.js';
 
 const router = Router();
