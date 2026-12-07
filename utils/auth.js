@@ -35,3 +35,7 @@ export function authMiddleware(req, res, next){
 
     next();
 }
+
+
+
+const SECRET = process.env.JWT_SECRET;
