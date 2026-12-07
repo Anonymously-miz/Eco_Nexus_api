@@ -62,7 +62,7 @@ export async function findUserById(id) {
   return users.find(u => u.id === id);
 }
 
-export async function getAllUsers(role) {
+export async function findAllUsers(role) {
   const users = await readUsers();
   if (role) {
     return users.filter(u => u.role === role);
