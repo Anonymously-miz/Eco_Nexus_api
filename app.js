@@ -5,6 +5,7 @@ import collectionRoutes from './routes/collectionRoutes.js';
 import schedulesRoutes from './routes/scheduleRoutes.js';
 import complaintRoutes from './routes/complaintRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
 
 
 
@@ -22,6 +23,7 @@ app.use("/collections", collectionRoutes);
 app.use("/schedules", schedulesRoutes);
 app.use("/complaints", complaintRoutes);
 app.use('/notifications', notificationRoutes);
+app.use('/dashboard', dashboardRoutes);
 
 
 app.use((req, res) => {
