@@ -29,8 +29,22 @@ router.get("/", authMiddleware, async(req, res) =>{
         if (req.user.role == "resident") filters.residentId = req.user.role;
         if (req.user.role == "collector") filters.assignedCollectorId = req.user.role;
 
+        // Pass search + pagination to service 
+        if (req.query.search) filters.search = req.query.search;
+        if (req.query.page) filters.page = req.query.page;
+        if (req.query.limit) filters.limit = req.query.limit;
+
+
         const collections = await findAllCollections(filters);
-        res.status(200).json({success: true, count: collections.length, collections})
+      res.status(200).json({
+        success: true,
+        count: collections.data.length,
+        total: collections.total,
+        currentPage: collections.currentPage,
+        totalPages: collections.totalPages,
+        collections: collections.data
+      }
+        )
 
     } catch (err) {
         console.error("Collection Error", err);

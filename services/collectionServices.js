@@ -73,7 +73,32 @@ export async function findAllCollections(filters = {}){
     if (filters.wasteCategory) {
         result = result.filter(c => c.wasteCategory === filters.wasteCategory);
     }
-    return result;
+
+   // Search 
+    if (filters.search) {
+        const searchLower = filters.search.toLowerCase();
+        filtered = filtered.filter(c =>
+        (c.area && c.area.toLowerCase().includes(searchLower)) ||
+        (c.residentName && c.residentName.toLowerCase().includes(searchLower)) ||
+        (c.wasteCategory && c.wasteCategory.toLowerCase().includes(searchLower))
+        );
+    }
+
+    // Pagination
+    const page = parseInt(filters.page) || 1;
+    const limit = Math.min(parseInt(filters.limit) || 10, 50);
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+    const paginated = filtered.slice(startIndex, endIndex);
+    const totalPages = Math.ceil(filtered.length / limit);
+
+
+    return {
+        data: paginated,
+        total: filtered.length,
+        currentPage: page,
+        totalPages: totalPages
+    };    
 }
 
 const allowedTransitions = {

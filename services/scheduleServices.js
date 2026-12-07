@@ -99,7 +99,32 @@ export async function findAllSchedules(filters = {}) {
   if (filters.isActive !== undefined) {
     result = result.filter(s => s.isActive === filters.isActive);
   }
-  return result;
+
+  // Search 
+  if (filters.search) {
+    const searchLower = filters.search.toLowerCase();
+    filtered = filtered.filter(s =>
+      (s.area && s.area.toLowerCase().includes(searchLower)) ||
+      (s.assignedCollectorName && s.assignedCollectorName.toLowerCase().includes(searchLower)) ||
+      (s.dayOfWeek && s.dayOfWeek.toLowerCase().includes(searchLower))
+    );
+  }
+
+  //  Pagination 
+  const page = parseInt(filters.page) || 1;
+  const limit = Math.min(parseInt(filters.limit) || 10, 50);
+  const startIndex = (page - 1) * limit;
+  const endIndex = startIndex + limit;
+  const paginated = filtered.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(filtered.length / limit);
+
+  return {
+    data: paginated,
+    total: filtered.length,
+    currentPage: page,
+    totalPages: totalPages
+  };
+
 };
 
 export async function deactivateSchedule(id){
